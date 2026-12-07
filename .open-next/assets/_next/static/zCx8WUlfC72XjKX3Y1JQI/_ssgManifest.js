@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fadmin\u002Fcomic-studio\u002Fcharacters\u002F[id]","\u002Finsights\u002F[slug]","\u002Fquran\u002Fjuz\u002F[number]","\u002Fquran\u002Fsurah\u002F[number]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

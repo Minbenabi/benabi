@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[37906,a=>{return a.a(async(b,c)=>{try{var d=a.i(73102),e=a.i(62455),f=b([d,e]);[d,e]=f.then?(await f)():f,a.s(["80f31d4318da2236688adf0ede3be06c2398fc5fef",()=>e.k]),c()}catch(a){c(a)}},!1)},73102,a=>{return a.a(async(b,c)=>{try{var d=a.i(62455),e=b([d]);[d]=e.then?(await e)():e,a.s([]),c()}catch(a){c(a)}},!1)}];})()
+
+//# sourceMappingURL=_next-internal_server_app_quran_juz_%5Bnumber%5D_page_actions_mjs_0lczhjxawgmmi._.js.map

@@ -1,0 +1,407 @@
+{
+  "app": {
+    "[project]/src/app/_not-found/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/academic-profile/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/academy/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/account/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/cms/articles/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/cms/inquiries/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/cms/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/cms/profile/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/cms/research/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/comic-studio/batik/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/comic-studio/characters/[id]/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/comic-studio/characters/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/comic-studio/episodes/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/comic-studio/locations/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/comic-studio/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/comic-studio/proposals/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/comic-studio/turath/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/admin/quran-studio/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/cart/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/checkout/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/collaborate/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/contact/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/copyright/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/digital-licence/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/innovations/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/insights/[slug]/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/insights/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/jawi/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/library/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/portfolio/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/privacy/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/publications/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/publishing/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/quran/downloads/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/quran/juz/[number]/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/quran/listen/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/quran/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/quran/reciter/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/quran/surah/[number]/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/refund-policy/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/research/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/resources/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/search/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/speaking/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/store/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/terms/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/turath/keluarga/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ],
+    "[project]/src/app/turath/page": [
+      "static/media/a6fd56cd89ea0e72-s.p.1hij5ex6k3v9q.woff2",
+      "static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2",
+      "static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/851a1125fe719f9c-s.p.28v825rc0jjx9.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

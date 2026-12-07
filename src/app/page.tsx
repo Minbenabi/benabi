@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CardArt, HeroScene, ProgressRing, Wave } from "@/components/benabi/art";
 import { JawiCards } from "@/components/benabi/jawi-cards";
-import { Mascot } from "@/components/benabi/mascot";
+import Image from "next/image";
 import { T } from "@/components/i18n";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { ContinueListening } from "@/components/quran/player";
@@ -71,8 +71,9 @@ function Hero() {
         <div className="relative mx-auto w-full max-w-[34rem]">
           <HeroScene className="w-full drop-shadow-2xl" />
           {/* Benabi greets from the hill */}
-          <div className="absolute bottom-[6%] start-[34%] w-[34%] bn-float">
-            <Mascot className="w-full drop-shadow-xl" title="Benabi" />
+          <div className="absolute bottom-[8%] start-[33%] w-[34%] bn-float">
+            {/* Founder-supplied caricature (not AI-altered here). */}
+            <Image src="/benabi/avatar.jpg" alt="Benabi" width={256} height={256} priority className="aspect-square w-full rounded-full border-4 border-bg bg-gradient-to-br from-sun to-coral object-cover p-1 shadow-xl" />
           </div>
           <div className="bn-pop absolute top-[42%] end-[2%] rounded-2xl rounded-es-sm bg-bg px-4 py-2 text-base font-semibold shadow-xl" style={{ animationDelay: ".6s" }}>
             <T k="hero.salam" /> 👋
