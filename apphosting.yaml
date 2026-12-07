@@ -1,0 +1,17 @@
+# Firebase App Hosting — runtime config (production defaults).
+# Per-environment overrides: apphosting.staging.yaml, apphosting.production.yaml
+# Secrets live in Google Cloud Secret Manager:  firebase apphosting:secrets:set <NAME>
+runConfig:
+  minInstances: 0        # scale to zero — no idle cost
+  maxInstances: 4        # hard cap on instances to bound cost
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  - variable: NEXT_PUBLIC_SITE_URL
+    value: https://benabi.my
+  # Public Firebase web config is injected automatically by App Hosting (FIREBASE_WEBAPP_CONFIG).
+  # Example secret reference (create before use):
+  # - variable: PAYMENT_SECRET_KEY
+  #   secret: payment-secret-key

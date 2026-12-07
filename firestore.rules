@@ -1,0 +1,349 @@
+rules_version = '2';
+
+// BENABI — Cloud Firestore Security Rules
+// Roles are Firebase Auth custom claims set server-side only (see also BENABI QURAN below):
+//   admin, editor, jawiReviewer, scholarReviewer  (founder / superAdmin hold all site roles)
+// Writes to commerce/entitlement data happen ONLY via Admin SDK (server / Cloud Functions),
+// which bypasses these rules. Clients can never grant themselves access to paid content.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn()   { return request.auth != null; }
+    function verified()   { return signedIn() && request.auth.token.email_verified == true; }
+    function hasRole(r)   { return signedIn() && request.auth.token.get(r, false) == true; }
+    function isAdmin()    { return hasRole('admin') || hasRole('founder') || hasRole('superAdmin'); }
+    function isEditor()   { return isAdmin() || hasRole('editor'); }
+    function isReviewer() { return isEditor() || hasRole('jawiReviewer') || hasRole('scholarReviewer'); }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // ── Public CMS content (founder profile, site sections) ──
+    match /siteContent/{doc}  { allow read: if true; allow write: if isAdmin(); }
+    match /profile/{doc}      { allow read: if true; allow write: if isAdmin() && validProfile(); }
+    function isHttps(u)      { return u == '' || u.matches('https://[^ ]+'); }
+    function validProfile() {
+      let d = request.resource.data;
+      return d.name is string && d.name.size() > 0
+        && (!('links' in d) || (isHttps(d.links.get('linkedin', '')) && isHttps(d.links.get('orcid', ''))
+              && isHttps(d.links.get('researchgate', '')) && isHttps(d.links.get('scholar', ''))));
+    }
+
+    // ── Research hub: public only when visibility == 'public' ──
+    match /research/{id} {
+      allow read: if resource.data.visibility == 'public' || isEditor();
+      allow create, update: if isEditor() && validResearch();
+      allow delete: if isEditor();
+    }
+    function validResearch() {
+      let d = request.resource.data;
+      return d.title is string && d.title.size() > 0
+        && d.status in ['proposed', 'ongoing', 'completed', 'submitted', 'accepted', 'published']
+        && d.visibility in ['public', 'private']
+        // A DOI is only valid on accepted/published work and must look like one.
+        && (d.get('doi', '') == '' || (d.status in ['accepted', 'published'] && d.doi.matches('10[.][0-9]{4,9}/[^ ]+')))
+        && isHttps(d.get('url', ''));
+    }
+
+    // ── Articles / insights ──
+    match /articles/{id} {
+      allow read: if resource.data.status == 'published' || isEditor();
+      allow create, update: if isEditor()
+        && request.resource.data.title is string && request.resource.data.title.size() > 0
+        && request.resource.data.slug.matches('[a-z0-9]+(-[a-z0-9]+)*')
+        && request.resource.data.status in ['draft', 'published'];
+      allow delete: if isEditor();
+    }
+
+    // ── Publishing: book metadata is public once Coming Soon / Published ──
+    match /books/{bookId} {
+      allow read: if resource.data.status in ['coming_soon', 'published'] || isReviewer();
+      allow create, delete: if isEditor();
+      // Reviewers may update review fields only; publishing requires an editor.
+      allow update: if isEditor()
+        || (isReviewer() && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['review', 'updatedAt']));
+
+      // Editorial audit trail — append only.
+      match /editorialLog/{entry} {
+        allow read: if isReviewer();
+        allow create: if isReviewer() && request.resource.data.by == request.auth.uid;
+        allow update, delete: if false;
+      }
+    }
+
+    // ── Turath comics ──
+    match /turathSeries/{seriesId} {
+      allow read: if resource.data.status == 'published' || isReviewer();
+      allow write: if isEditor();
+      match /episodes/{ep} {
+        allow read: if resource.data.status == 'published' || isReviewer();
+        allow write: if isEditor();
+      }
+    }
+
+    // ── Academy ──
+    match /courses/{courseId} {
+      allow read: if resource.data.status == 'published' || isEditor();
+      allow write: if isEditor();
+      // Lesson body/video URLs are served by the server after entitlement check.
+      match /lessons/{lessonId} {
+        allow read: if isEditor();
+        allow write: if isEditor();
+      }
+    }
+
+    // ── Products (store listing) ──
+    match /products/{id} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // ── Users and their private data ──
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      // Users may create/update their own profile but never role/entitlement fields.
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['displayName', 'email', 'locale', 'newsletter', 'createdAt', 'updatedAt'])
+        && request.resource.data.get('displayName', '').size() <= 80;
+      allow delete: if isAdmin();
+
+      // Read-only to the user; written by server after verified payment.
+      match /entitlements/{id} { allow read: if isOwner(uid) || isAdmin(); allow write: if false; }
+      // User-owned reading/learning state.
+      match /bookmarks/{id}   { allow read, write: if isOwner(uid); }
+      match /highlights/{id}  { allow read, write: if isOwner(uid); }
+      match /notes/{id}       { allow read, write: if isOwner(uid); }
+      match /progress/{id}    { allow read, write: if isOwner(uid); }
+    }
+
+    // ── Orders: server-written only ──
+    match /orders/{orderId} {
+      allow read: if (signedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // ── Inbound forms: server-written only (validated + rate-limited in API routes) ──
+    match /newsletterSubscribers/{id} { allow read: if isAdmin(); allow write: if false; }
+    match /inquiries/{id} {
+      allow read: if isAdmin();
+      // Admins triage only; the submitted content is immutable.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt', 'updatedBy'])
+        && request.resource.data.status in ['new', 'in_progress', 'closed'];
+      allow create, delete: if false;
+    }
+
+
+    // ═══════════════ BENABI COMIC UNIVERSE ═══════════════
+    // Roles (custom claims): founder, superAdmin, comicDirector, comicWriter, illustrator,
+    // characterDesigner, jawiEditor, turathResearcher, academicReviewer, comicEditor, publisher.
+    function founder()   { return hasRole('founder') || hasRole('superAdmin'); }
+    // Claims are only ever set to true (scripts/set-role.ts), so key presence = role held.
+    function anyRole(rs) { return founder() || (signedIn() && request.auth.token.keys().hasAny(rs)); }
+    function comicStaff() { return anyRole(['comicDirector','comicWriter','illustrator','characterDesigner',
+                             'jawiEditor','turathResearcher','academicReviewer','comicEditor','publisher']); }
+    function changed()   { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function byMe()      { return request.resource.data.by == request.auth.uid; }
+
+    // ── Character Bible ──
+    match /comicCharacters/{id} {
+      allow read: if comicStaff();
+      // Only the founder creates core characters; staff may add NON-core characters, always pending.
+      allow create: if founder()
+        || (anyRole(['comicDirector','characterDesigner']) && request.resource.data.isCore == false
+            && request.resource.data.approvalStatus == 'pending');
+      // Canonical age, identity, approval & governance are founder-only (rule §4, §45.17).
+      allow update: if founder()
+        || (anyRole(['comicDirector','characterDesigner','comicWriter'])
+            && !changed().hasAny(['characterId','canonicalAge','isCore','approvalStatus',
+                                  'visualApprovalStatus','governance','signatureRules','approvedReferenceIds']));
+      allow delete: if founder() && resource.data.isCore == false;
+    }
+    match /characterVersions/{id}  { allow read: if comicStaff(); allow create: if comicStaff(); allow update, delete: if false; }
+    match /characterApprovals/{id} { allow read: if comicStaff(); allow create: if founder() && byMe(); allow update, delete: if false; }
+    match /characterProposals/{id} {
+      allow read: if comicStaff();
+      allow create: if anyRole(['comicDirector','comicWriter','characterDesigner']) && request.resource.data.status == 'proposed';
+      // Founder decisions (approve/edit/reject/replace) are founder-only.
+      allow update: if founder()
+        || (anyRole(['comicDirector','comicWriter','characterDesigner'])
+            && request.resource.data.status in ['proposed','founder_review','in_library']
+            && !(resource.data.status in ['rejected','replaced'])
+            && (request.resource.data.status != 'in_library' || resource.data.status == 'founder_approved'));
+      allow delete: if founder();
+    }
+    // Family reference metadata — files live in private Storage. Consent is founder-only.
+    match /characterReferences/{id} {
+      allow read: if anyRole(['comicDirector','characterDesigner']);
+      allow create: if founder()
+        || (anyRole(['comicDirector','characterDesigner']) && !request.resource.data.keys().hasAny(['consent','approvalStatus']));
+      allow update: if founder()
+        || (anyRole(['comicDirector','characterDesigner']) && !changed().hasAny(['consent','approvalStatus']));
+      allow delete: if founder();
+    }
+    match /characterExpressions/{id}   { allow read: if comicStaff(); allow write: if anyRole(['comicDirector','characterDesigner']); }
+    match /characterOutfits/{id}       { allow read: if comicStaff(); allow write: if anyRole(['comicDirector','characterDesigner']); }
+    match /characterRelationships/{id} { allow read: if comicStaff(); allow write: if founder(); }
+    match /familyTimelines/{id}        { allow read: if comicStaff(); allow write: if founder(); }
+
+    // ── Baba Batik Collection ──
+    function batikApprovalOk() {
+      return request.resource.data.approvalStatus != 'approved' || anyRole(['comicDirector']);
+    }
+    match /batikDesigns/{id}  { allow read: if comicStaff(); allow write: if anyRole(['comicDirector','characterDesigner']) && batikApprovalOk(); }
+    match /batikPatterns/{id} { allow read: if comicStaff(); allow write: if anyRole(['comicDirector','characterDesigner']); }
+    match /batikPalettes/{id} { allow read: if comicStaff(); allow write: if anyRole(['comicDirector','characterDesigner']); }
+    // Baba signature identity is enforced at the database level.
+    match /approvedBabaOutfits/{id} {
+      allow read: if comicStaff();
+      allow write: if anyRole(['comicDirector','characterDesigner'])
+        && request.resource.data.headwear == 'black_songkok'
+        && request.resource.data.garment == 'premium_malaysian_batik'
+        && batikApprovalOk();
+    }
+    match /sceneOutfitAssignments/{id} { allow read: if comicStaff(); allow write: if anyRole(['comicDirector','comicWriter','illustrator']); }
+
+    // ── Locations ──
+    match /comicLocations/{id}     { allow read: if comicStaff(); allow write: if anyRole(['comicDirector','characterDesigner','illustrator']); }
+    match /locationReferences/{id} { allow read: if comicStaff(); allow write: if anyRole(['comicDirector','characterDesigner','illustrator']); }
+    match /locationVersions/{id}   { allow read: if comicStaff(); allow create: if comicStaff(); allow update, delete: if false; }
+
+    // ── Turath Digital Library ──
+    match /turathBooks/{id}            { allow read: if comicStaff(); allow write: if anyRole(['turathResearcher','academicReviewer']); }
+    match /turathChapters/{id}         { allow read: if comicStaff(); allow write: if anyRole(['turathResearcher','academicReviewer']); }
+    match /turathTranslations/{id}     { allow read: if comicStaff(); allow write: if anyRole(['turathResearcher','academicReviewer']); }
+    match /sourceCopyrightRecords/{id} { allow read: if comicStaff(); allow write: if anyRole(['turathResearcher','academicReviewer']); }
+    // A passage/reference can only be marked verified by an academic reviewer.
+    match /turathPassages/{id} {
+      allow read: if comicStaff();
+      allow write: if anyRole(['turathResearcher','academicReviewer'])
+        && (request.resource.data.verificationStatus != 'verified' || anyRole(['academicReviewer']));
+    }
+    match /sourceReferences/{id} {
+      allow read: if comicStaff();
+      allow write: if anyRole(['turathResearcher','academicReviewer','comicWriter'])
+        && (request.resource.data.verificationStatus != 'verified' || anyRole(['academicReviewer']));
+    }
+    match /turathAdaptations/{id} { allow read: if comicStaff(); allow write: if comicStaff(); }
+    match /scholarlyReviews/{id}  { allow read: if comicStaff(); allow create: if anyRole(['academicReviewer']) && byMe(); allow update, delete: if false; }
+
+    // ── Production (team-editable working data) ──
+    match /{coll}/{id} {
+      allow read, write: if comicStaff() && coll in ['comicScripts','comicScenes','comicStoryboards','comicPages',
+        'comicPanels','comicIllustrations','comicDialogueLayers','comicNarrationLayers','comicTextLayers',
+        'comicStyleGuides','comicProductionTasks','aiGenerationReferences','publicationVersions'];
+    }
+    match /comicSeries/{id} {
+      allow read: if resource.data.status == 'published' || comicStaff();
+      allow write: if anyRole(['comicDirector']);
+    }
+    // Episode stage & approval gates: each gate can only be set by its reviewer role.
+    match /comicEpisodes/{id} {
+      allow read: if resource.data.stage == 'published' || comicStaff();
+      allow create: if anyRole(['comicDirector','comicWriter']) && request.resource.data.stage == 'idea'
+        && request.resource.data.gates == {'sourcesVerified': false, 'jawiApproved': false, 'scholarlyApproved': false,
+                                           'editorialApproved': false, 'founderApproved': false};
+      allow update: if comicStaff()
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['gates'])
+            || (
+              (request.resource.data.gates.founderApproved == resource.data.gates.founderApproved || founder()) &&
+              (request.resource.data.gates.jawiApproved == resource.data.gates.jawiApproved || anyRole(['jawiEditor'])) &&
+              (request.resource.data.gates.scholarlyApproved == resource.data.gates.scholarlyApproved || anyRole(['academicReviewer'])) &&
+              (request.resource.data.gates.editorialApproved == resource.data.gates.editorialApproved || anyRole(['comicEditor'])) &&
+              (request.resource.data.gates.sourcesVerified == resource.data.gates.sourcesVerified || anyRole(['academicReviewer','turathResearcher']))
+            ))
+        && (!(request.resource.data.stage in ['founder_approval','ready_to_publish','published'])
+            || request.resource.data.stage == resource.data.stage
+            || anyRole(['publisher']) || founder())
+        && (request.resource.data.stage != 'published'
+            || (request.resource.data.gates.founderApproved == true && request.resource.data.gates.jawiApproved == true
+                && request.resource.data.gates.scholarlyApproved == true));
+      allow delete: if founder();
+    }
+
+    // ── Publishing ──
+    match /comicEditions/{id} { allow read: if resource.data.status == 'published' || comicStaff(); allow write: if anyRole(['publisher','comicEditor','jawiEditor']); }
+    match /comicProducts/{id} { allow read: if resource.data.status == 'published' || comicStaff(); allow write: if anyRole(['publisher']); }
+    match /publicationApprovals/{id} { allow read: if comicStaff(); allow create: if founder() && byMe(); allow update, delete: if false; }
+    match /editorialReviews/{id}     { allow read: if comicStaff(); allow create: if anyRole(['comicEditor']) && byMe(); allow update, delete: if false; }
+    match /jawiReviews/{id}          { allow read: if comicStaff(); allow create: if anyRole(['jawiEditor']) && byMe(); allow update, delete: if false; }
+    match /exportJobs/{id}           { allow read: if comicStaff(); allow create: if comicStaff() && request.resource.data.status == 'queued'; allow update, delete: if false; }
+
+    // ── AI (cost-controlled; paid generation needs founder approval) ──
+    match /aiGenerationJobs/{id} {
+      allow read: if comicStaff();
+      allow create: if comicStaff() && request.resource.data.status == 'awaiting_approval';
+      allow update: if founder() && changed().hasOnly(['status','approvedBy','approvedAt','budgetNote'])
+                    && request.resource.data.status in ['approved','rejected'];
+    }
+    match /aiPromptTemplates/{id}  { allow read: if comicStaff(); allow write: if anyRole(['comicDirector']); }
+    match /aiUsageLogs/{id}        { allow read: if comicStaff(); allow write: if false; }
+    // Never store API keys here — credentials live in Google Cloud Secret Manager.
+    match /aiProviderSettings/{id} {
+      allow read: if founder();
+      allow write: if founder() && !request.resource.data.keys().hasAny(['apiKey','secret','token','key']);
+    }
+    match /comicBudgets/{id} { allow read: if comicStaff(); allow write: if founder(); }
+    match /auditLogs/{id}    { allow read: if founder(); allow write: if false; }
+
+    // ═══════════════ BENABI QURAN ═══════════════
+    // Roles: quranEditor (upload/metadata/segments), tajwidReviewer (approve), publishers = founder/superAdmin/admin.
+    // Only authentic recordings of the founder; never synthetic recitation (see docs/QURAN_PLATFORM.md).
+    function quranPublisher() { return isAdmin(); }
+    function quranEditor()    { return isAdmin() || hasRole('quranEditor'); }
+    function tajwidReviewer() { return isAdmin() || hasRole('tajwidReviewer'); }
+    function quranStaff()     { return quranEditor() || tajwidReviewer(); }
+    function optPath(d, k, prefix) { return d.get(k, '') == '' || d.get(k, '').matches(prefix + '[^ ]+'); }
+    function validRecording() {
+      let d = request.resource.data;
+      return d.title is string && d.title.size() > 0 && d.title.size() <= 200
+        && d.kind in ['surah', 'juz', 'passage']
+        && d.status in ['recording', 'uploaded', 'audio_review', 'tajwid_review', 'approved', 'published', 'archived']
+        && d.segments is list && d.segments.size() > 0 && d.segments.size() <= 300
+        && d.durationSec is number && d.durationSec >= 0
+        && d.downloadAllowed is bool && d.featured is bool
+        && optPath(d, 'masterPath', 'private/quran/master-recordings/')
+        && optPath(d, 'reviewPath', 'private/quran/review-recordings/')
+        && optPath(d, 'streamingPath', 'public/quran/streaming/')
+        && (d.get('streamingUrl', '') == '' || d.streamingUrl.matches('(https://|http://127[.]0[.]0[.]1:9199/)[^ ]+'))
+        // A public streaming copy exists if and only if the recording is published.
+        && ((d.status == 'published') == (d.get('streamingPath', '') != ''));
+    }
+    function quranMoveOk(from, to) {
+      return from == to
+        || (from == 'recording'     && to in ['uploaded', 'archived'] && quranEditor())
+        || (from == 'uploaded'      && to in ['audio_review', 'recording', 'archived'] && quranEditor())
+        || (from == 'audio_review'  && to in ['tajwid_review', 'uploaded', 'archived'] && quranEditor())
+        || (from == 'tajwid_review' && to in ['approved', 'uploaded'] && tajwidReviewer())
+        || (from == 'tajwid_review' && to == 'archived' && quranEditor())
+        || (from == 'approved'      && to == 'published' && quranPublisher())
+        || (from == 'approved'      && to in ['tajwid_review', 'archived'] && quranEditor())
+        || (from == 'published'     && to in ['approved', 'archived'] && quranPublisher())
+        || (from == 'archived'      && to == 'uploaded' && quranEditor());
+    }
+    match /quranRecordings/{id} {
+      allow read: if resource.data.status == 'published' || quranStaff();
+      allow create: if quranEditor() && validRecording() && request.resource.data.status in ['recording', 'uploaded'];
+      // Approved/published audio can't be silently edited: non-publishers may only move its status.
+      allow update: if quranStaff() && validRecording()
+        && quranMoveOk(resource.data.status, request.resource.data.status)
+        && (quranPublisher()
+            || (quranEditor() && !(resource.data.status in ['approved', 'published']))
+            || changed().hasOnly(['status', 'updatedAt', 'updatedBy']));
+      allow delete: if quranPublisher() && resource.data.status != 'published';
+
+      // Review trail — append-only.
+      match /reviews/{rid} {
+        allow read: if quranStaff();
+        allow create: if quranStaff() && byMe()
+          && request.resource.data.stage in ['audio', 'tajwid']
+          && request.resource.data.decision in ['approve', 'changes']
+          && (request.resource.data.stage != 'tajwid' || tajwidReviewer());
+        allow update, delete: if false;
+      }
+    }
+    match /quranSettings/{doc} { allow read: if true; allow write: if quranPublisher(); }
+
+    // Deny everything else by default.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "indexes": [
+    { "collectionGroup": "books", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "status", "order": "ASCENDING" }, { "fieldPath": "publishedAt", "order": "DESCENDING" } ] },
+    { "collectionGroup": "research", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "visibility", "order": "ASCENDING" }, { "fieldPath": "year", "order": "DESCENDING" } ] },
+    { "collectionGroup": "articles", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "status", "order": "ASCENDING" }, { "fieldPath": "publishedAt", "order": "DESCENDING" } ] }
+  ],
+  "fieldOverrides": []
+}

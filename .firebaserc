@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "benabi-dev",
+    "dev": "benabi-dev",
+    "staging": "benabi-staging",
+    "production": "benabi-production"
+  }
+}
