@@ -1,3 +1,0 @@
-(()=>{"use strict";module.exports=[64617,a=>{return a.a(async(b,c)=>{try{var d=a.i(64773),e=a.i(62455),f=b([d,e]);[d,e]=f.then?(await f)():f,a.s(["80f31d4318da2236688adf0ede3be06c2398fc5fef",()=>e.k]),c()}catch(a){c(a)}},!1)},64773,a=>{return a.a(async(b,c)=>{try{var d=a.i(62455),e=b([d]);[d]=e.then?(await e)():e,a.s([]),c()}catch(a){c(a)}},!1)}];})()
-
-//# sourceMappingURL=_next-internal_server_app_quran_listen_page_actions_mjs_00pn12rnlofss._.js.map

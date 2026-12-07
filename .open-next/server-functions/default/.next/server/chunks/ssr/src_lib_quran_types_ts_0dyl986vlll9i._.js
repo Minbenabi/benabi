@@ -1,3 +1,0 @@
-module.exports=[55159,a=>{"use strict";a.s(["F",0,["recording","uploaded","audio_review","tajwid_review","approved","published","archived"],"i",0,{not_recorded:"Belum Dirakam",recording:"Dalam Rakaman",uploaded:"Dimuat Naik",audio_review:"Semakan Audio",tajwid_review:"Semakan Tajwid",approved:"Diluluskan",published:"Diterbitkan",archived:"Diarkibkan"}])}];
-
-//# sourceMappingURL=src_lib_quran_types_ts_0dyl986vlll9i._.js.map

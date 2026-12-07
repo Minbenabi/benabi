@@ -1,3 +1,0 @@
-module.exports=[26702,a=>{"use strict";var b=a.i(87924),c=a.i(45351),d=a.i(13736);a.s(["QuranStudioGuard",0,function({children:a}){return(0,b.jsx)(c.W,{allow:a=>(0,d.d)(a),area:"BENABI Quran Studio",roleHint:"quranEditor",children:a})},"useQuranStudio",0,function(){let{user:a,claims:b}=(0,c.S)();return{user:a,claims:b,editor:(0,d.Q)(b),reviewer:(0,d.f)(b),publisher:(0,d.R)(b)}}])},54799,(a,b,c)=>{b.exports=a.x("crypto",()=>require("crypto"))},14747,(a,b,c)=>{b.exports=a.x("path",()=>require("path"))},24361,(a,b,c)=>{b.exports=a.x("util",()=>require("util"))}];
-
-//# sourceMappingURL=%5Broot-of-the-server%5D__0_lcyov1mpd6e._.js.map

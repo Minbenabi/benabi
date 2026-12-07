@@ -1,3 +1,0 @@
-(()=>{"use strict";module.exports=[22764,a=>{return a.a(async(b,c)=>{try{var d=a.i(20128),e=a.i(62455),f=b([d,e]);[d,e]=f.then?(await f)():f,a.s(["80f31d4318da2236688adf0ede3be06c2398fc5fef",()=>e.k]),c()}catch(a){c(a)}},!1)},20128,a=>{return a.a(async(b,c)=>{try{var d=a.i(62455),e=b([d]);[d]=e.then?(await e)():e,a.s([]),c()}catch(a){c(a)}},!1)}];})()
-
-//# sourceMappingURL=_next-internal_server_app_quran_downloads_page_actions_mjs_09uhhvd6naoao._.js.map

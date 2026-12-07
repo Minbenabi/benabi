@@ -44,3 +44,8 @@ next-env.d.ts
 firebase-debug.log
 *-debug.log
 .firebase/
+
+# Cloudflare (OpenNext / wrangler) build output — never commit (it embeds .env values)
+.open-next/
+.wrangler/
+.dev.vars*
